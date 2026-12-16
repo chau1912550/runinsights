@@ -1,0 +1,17 @@
+{
+  "_note": "Mẫu. Chép tệp này thành insights.json rồi ghi phát hiện của bạn vào. insights.json nằm trong .gitignore nên không bị đẩy lên repo. Mỗi dòng phải có nguồn (sổ, nhận xét lượt chạy). overview=true thì hiện ở mục Khác của trang tổng quan (web lấy 4 dòng đầu). Tên bài và số bên dưới là ví dụ bịa.",
+  "headline": {
+    "text": "Một câu kết luận chung cho trang tổng quan, ví dụ: cấu hình A hơn cấu hình B ở bài thiết kế nhưng chưa đo ở bài thẩm tra.",
+    "source": "HANDOFF.md, Phiên 3: [KQ] 01/01 10:00"
+  },
+  "items": [
+    {
+      "task": "ten-bai-vi-du",
+      "runs": [1, 2],
+      "overview": true,
+      "text": "Hai lượt cùng mất điểm ở một giới hạn cứng.",
+      "meaning": "Sửa cách tự kiểm giới hạn trước khi thử cấu hình khác.",
+      "source": "summary.md của ten-bai-vi-du run-02"
+    }
+  ]
+}

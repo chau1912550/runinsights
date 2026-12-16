@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-background: var(--bg);
+  --color-foreground: var(--fg);
+  --color-card: var(--card);
+  --color-card-foreground: var(--fg);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-fg);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-fg);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-fg);
+  --font-sans: "Inter", "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", "Cascadia Mono", Consolas, ui-monospace, monospace;
+}
+
+:root {
+  color-scheme: light;
+  --bg: #fafafa;
+  --sidebar: #ffffff;
+  --card: #ffffff;
+  --muted: #f4f4f5;
+  --muted-2: #e4e4e7;
+  --fg: #09090b;
+  --muted-fg: #71717a;
+  --border: #e4e4e7;
+  --border-strong: #d4d4d8;
+  --accent: #f4f4f5;
+  --accent-fg: #18181b;
+  --primary: #2563eb;
+  --primary-fg: #ffffff;
+  --code-bg: #f8fafc;
+}
+
+.dark {
+  color-scheme: dark;
+  --bg: #09090b;
+  --sidebar: #0c0c0f;
+  --card: #111114;
+  --muted: #18181b;
+  --muted-2: #27272a;
+  --fg: #fafafa;
+  --muted-fg: #a1a1aa;
+  --border: #222227;
+  --border-strong: #32323a;
+  --accent: #1d1d22;
+  --accent-fg: #fafafa;
+  --primary: #3b82f6;
+  --primary-fg: #ffffff;
+  --code-bg: #0b0b0e;
+}
+
+* {
+  border-color: var(--border);
+}
+
+html, body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom quiet scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted-fg);
+}
+
+/* Start page: blocks rise in once, the caret blinks while the prompt types out */
+@keyframes start-rise {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+.start-rise {
+  animation: start-rise 420ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes start-blink {
+  50% { opacity: 0; }
+}
+.start-caret {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.05em;
+  margin-left: 1px;
+  vertical-align: -0.15em;
+  background: rgb(59 130 246 / 0.85);
+  animation: start-blink 1s steps(1) infinite;
+}
+.start-caret-done {
+  animation-duration: 1.2s;
+  background: var(--muted-fg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .start-rise, .start-caret { animation: none; }
+}

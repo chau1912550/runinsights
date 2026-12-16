@@ -1,0 +1,22 @@
+# Dữ liệu riêng của từng máy: không đưa lên repo
+insights.json
+profiles/
+suggestions-cache/
+HANDOFF.md
+*.local.json
+results/
+grader/
+api-trace/
+*.key
+*.pem
+
+# Sinh ra khi chạy hoặc cài
+__pycache__/
+*.pyc
+frontend/node_modules/
+frontend/dist/
+.env
+.env.*
+
+# Chỉ trên máy: gói harness và danh sách thành viên của đội (không lên repo công khai)
+team-harnesses/

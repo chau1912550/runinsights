@@ -1,0 +1,5 @@
+{
+  "decided": "Mặc định cho phép đọc phần chấm của mọi lượt chạy bằng harness bắt đầu bằng 'hermes'. Thêm mã lượt cụ thể vào 'runs' nếu muốn mở thêm.",
+  "harness_prefixes": ["hermes"],
+  "runs": []
+}
