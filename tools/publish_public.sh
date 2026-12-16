@@ -29,7 +29,8 @@ scan() {  # $1 = tên phép kiểm, $2 = tệp mẫu (grep -F -f) hoặc rỗng,
   else hits=$(grep -I -n -E -- "$3" "${FILES[@]}" 2>/dev/null || true); fi
   if [ -n "$hits" ]; then echo "DỪNG ($1):"; echo "$hits" | cut -c1-200 | head -20; bad=1; fi
 }
-tmp="$(mktemp -d)"
+tmp="$(git rev-parse --git-dir)/publish-tmp.$$"  # inside .git: a path git itself can open on Windows and in WSL alike
+mkdir -p "$tmp"
 trap 'rm -rf "$tmp"' EXIT
 if [ -f "$HACK/docs/task-atlas.md" ]; then
   grep -oE '^\|\s*[A-D]\s*\|\s*`[^`]+`' "$HACK/docs/task-atlas.md" | grep -oE '`[^`]+`' | tr -d '`' | sort -u > "$tmp/ids"

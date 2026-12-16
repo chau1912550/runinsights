@@ -15,6 +15,13 @@ import run_extras as rx  # noqa: E402
 
 o = server.overview()
 print("sources", o["sources"], "| runs", len(o["runs"]), "| index", o["index_updated"])
+if not o["runs"] and len(sys.argv) < 2:
+  # a new machine: nothing to show in detail, and the web opens on its start page
+  print("Chưa có lượt nào: web sẽ mở màn Bắt đầu. Web đọc <HACKATHON_DIR>/results/<bài>/run-*/summary.json và "
+        "<API_TRACE_ROOT>/<nhãn>/calls.jsonl.")
+  print("HACKATHON_DIR =", server.HACK, "| API_TRACE_ROOT =", server.API_ROOT)
+  sys.exit(0)
+print("runs with machine-side incidents:", sum(1 for r in o["runs"] if r.get("incidents")))
 for r in o["runs"]:
   if r["route"] or r["family"] == "hermes":
     print(f"{r['date']} {r['task'][:30]:30s} run {str(r['run']):4s} {r['harness'][:16]:16s} score {r['score']} "
