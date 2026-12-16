@@ -10,7 +10,7 @@ import { Badge, Button, Card, cn } from '../components/ui';
  */
 
 const REPO = 'https://github.com/chau1912550/runinsights';
-const TYPE_FRAMES = 180; // the whole prompt appears in about 3 seconds at 60 frames a second, whatever its length
+const TYPE_MS = 3000; // the whole prompt appears in about 3 seconds, whatever its length and the frame rate
 
 function reducedMotion(): boolean {
   return typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
@@ -34,11 +34,14 @@ export function StartPage({
 
   useEffect(() => {
     if (done) return;
-    const chunk = Math.max(3, Math.ceil(full.length / TYPE_FRAMES));
+    // by elapsed time, not by frame count: a throttled tab (background, slow machine) still finishes on time
+    const from = shown;
+    const t0 = performance.now();
     let raf = 0;
-    const step = () => {
-      setShown((n) => Math.min(full.length, n + chunk));
-      raf = requestAnimationFrame(step);
+    const step = (now: number) => {
+      const n = Math.min(full.length, from + Math.ceil(((now - t0) / TYPE_MS) * full.length));
+      setShown((cur) => Math.max(cur, n));
+      if (n < full.length) raf = requestAnimationFrame(step);
     };
     raf = requestAnimationFrame(step);
     return () => cancelAnimationFrame(raf);

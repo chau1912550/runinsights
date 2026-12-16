@@ -168,7 +168,7 @@ export function Shell({
             <div className="flex items-center justify-between gap-2 px-1 text-[11px] text-muted-foreground">
               <span className="inline-flex items-center gap-1.5 truncate">
                 <span className={cn('h-1.5 w-1.5 rounded-full', okAll ? 'bg-emerald-500' : 'bg-amber-500')} />
-                {data ? (okAll ? 'Đủ 3 nguồn' : 'Thiếu nguồn log') : 'Đang tải…'}
+                {data ? (okAll ? 'Đủ 3 nguồn' : 'Thiếu nguồn log') : loading ? 'Đang tải…' : 'Chưa có máy chủ'}
               </span>
               {data && <span className="tabular-nums font-mono">{data.updated.slice(11, 16)}</span>}
             </div>
